@@ -6,3 +6,8 @@
 .mfRoot h1 {
   margin-top: 0;
 }
+
+.orders-hint {
+  text-decoration: underline dotted;
+  cursor: help;
+}

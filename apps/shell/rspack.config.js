@@ -18,6 +18,13 @@ module.exports = {
   },
   resolve: {
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
+    alias: {
+      '@advancedfrontend/contracts$': path.resolve(__dirname, '../../libs/contracts/src/index.ts'),
+      '@advancedfrontend/ui/tokens.css$': path.resolve(__dirname, '../../libs/ui/src/tokens.css'),
+      '@advancedfrontend/ui$': path.resolve(__dirname, '../../libs/ui/src/index.ts'),
+      '@advancedfrontend/auth-session/internal$': path.resolve(__dirname, '../../libs/auth-session/src/internal.ts'),
+      '@advancedfrontend/auth-session$': path.resolve(__dirname, '../../libs/auth-session/src/index.ts'),
+    },
   },
   module: {
     rules: [
@@ -56,6 +63,7 @@ module.exports = {
         react: { singleton: true, requiredVersion: false },
         'react-dom': { singleton: true, requiredVersion: false },
         'react-router-dom': { singleton: true, requiredVersion: false },
+        '@advancedfrontend/auth-session': { singleton: true, requiredVersion: false },
       },
     }),
     isDev && new ReactRefreshRspackPlugin(),

@@ -1,15 +1,17 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
+import { useSession } from '@advancedfrontend/auth-session';
 import type { ManifestEntry } from './manifest';
 import { RemoteMount } from './RemoteMount';
 
 export function App({ microfrontends }: { microfrontends: ManifestEntry[] }) {
+  const { user } = useSession();
   return (
     <div className="app">
       <header className="header">
         <span className="logo">Backoffice</span>
         <span className="env-badge">local</span>
         <span className="spacer" />
-        <span className="profile">Not signed in</span>
+        <span className="profile">{user ? user.name : 'Not signed in'}</span>
       </header>
       <div className="body">
         <nav className="sidebar">

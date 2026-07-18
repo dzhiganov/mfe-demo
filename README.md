@@ -42,5 +42,12 @@ apps/
   shell/    # container: page frame, login, loads microfrontends
   users/    # Team A microfrontend
   orders/   # Team B microfrontend
-libs/       # shared code (added in later steps)
+libs/
+  contracts/     # shared types + the event-bus wrapper
+  ui/            # design tokens + Radix-wrapped components
+  auth-session/  # session store, shared as a Module Federation singleton
 ```
+
+The libraries in `libs/` aren't separate packages — they're imported by
+each app via a path alias (`@advancedfrontend/contracts`, `@advancedfrontend/ui`,
+`@advancedfrontend/auth-session`), same source file every time.

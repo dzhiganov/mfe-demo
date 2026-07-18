@@ -1,0 +1,11 @@
+.uikit-tooltip {
+  background: var(--color-header-bg);
+  color: #fff;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--font-size-sm);
+}
+
+.uikit-tooltip-arrow {
+  fill: var(--color-header-bg);
+}

@@ -10,6 +10,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@advancedfrontend/contracts": ["libs/contracts/src/index.ts"],
+      "@advancedfrontend/ui": ["libs/ui/src/index.ts"],
+      "@advancedfrontend/ui/tokens.css": ["libs/ui/src/tokens.css"],
+      "@advancedfrontend/auth-session": ["libs/auth-session/src/index.ts"],
+      "@advancedfrontend/auth-session/internal": ["libs/auth-session/src/internal.ts"]
+    }
   }
 }
