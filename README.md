@@ -5,7 +5,7 @@ deployed **microfrontends**, composed at runtime with Module Federation 2.0.
 
 Full design: [`docs/rfc.md`](docs/rfc.md).
 Build order (frozen): [`PLAN.md`](PLAN.md).
-What actually happened, step by step: [`LOGS.md`](LOGS.md).
+What actually happened, step by step: [`docs/logs.md`](docs/logs.md).
 
 ## Stack
 
@@ -19,15 +19,20 @@ Everything runs locally — each app on its own dev port. No cloud infra.
 
 ```bash
 pnpm install
-pnpm nx serve shell
+pnpm shell    # http://localhost:4200 — container app
+pnpm users    # http://localhost:4201 — Team A, standalone
+pnpm orders   # http://localhost:4202 — Team B, standalone
 ```
 
-Then open the URL printed in the terminal.
+Each can run on its own — the shell doesn't yet load the microfrontends
+(that's wired up in a later step).
 
 ## Layout
 
 ```
 apps/
-  shell/        # container: page frame, login, loads microfrontends
-libs/           # shared code (added in later steps)
+  shell/    # container: page frame, login, loads microfrontends
+  users/    # Team A microfrontend
+  orders/   # Team B microfrontend
+libs/       # shared code (added in later steps)
 ```

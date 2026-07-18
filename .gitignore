@@ -3,6 +3,7 @@ dist/
 tmp/
 .nx/
 .omc/
+.mf/
 *.log
 .DS_Store
 .env

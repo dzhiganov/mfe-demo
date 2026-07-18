@@ -41,3 +41,22 @@ Format per entry: **what was done**, and **what changed vs the plan** (only when
 - Installed at the workspace root with `pnpm add -w` (pnpm refuses root installs without `-w` in a workspace — expected, since these are deps every app/lib shares per RFC §13, not something scoped to one package).
 - Versions installed: Nx 23.1, Rspack 2.1, React 19.2.
 - `nx serve shell` is the way to run it day-to-day; works normally in an interactive terminal. (One quirk seen only in my own automated verification: launching `nx serve` as a detached background process for scripted checking didn't survive — an artifact of how that particular tooling wraps child processes in this environment, not a problem with the app or config. Running `rspack serve` directly confirmed the config itself is correct. Not something you'll hit running the command yourself.)
+
+---
+
+## Step 2 — Two microfrontends run on their own
+
+**What was done**
+- `apps/users` and `apps/orders`: each a React 19 app on Rspack, each configured as a Module Federation 2.0 remote that exposes its root component (`./Root`) and generates a `remoteEntry.js` plus TypeScript type declarations for what it exposes.
+- Each has its own standalone entry (`main.tsx` → `bootstrap.tsx` → mounts `Root` into `#root`), so running one alone with no shell present shows its own hello page — "Users" for Team A, "Orders" for Team B (RFC §1 standalone mode).
+- Dev ports: users on 4201, orders on 4202 (shell stays on 4200).
+- Used `@module-federation/enhanced`'s `/rspack` build, which is the actual "Module Federation 2.0" package the RFC's tech-stack table refers to (as opposed to Rspack's older built-in federation plugin) — this is what gives us the auto-generated types for exposed components (RFC §4).
+- Verified for real: production build of both (clean compile, `remoteEntry.js` + type declarations generated), then ran both dev servers and loaded them in an actual headless Chromium browser (not just curl) to confirm they mount and render in the DOM, not just that the JS source contains the right strings.
+
+**What changed vs the plan**
+- Folder/app naming: the RFC's repository layout (§4) and `PLAN.md` both say `user-mgmt` / `order-mgmt`. Renamed to `apps/users` and `apps/orders` (project names, ports, script names, MF container names all follow) — dropping the `-mgmt` suffix, at Dima's request. Purely a naming choice, no behavior or architecture change. `PLAN.md` itself stays untouched since it's frozen; this is the record of the deviation.
+- Otherwise nothing structural — this step is exactly what was scoped: two standalone remotes, no shell wiring yet (that's step 3).
+
+**Notes**
+- Real bug hit and fixed: `pnpm add typescript` pulled in TypeScript 7.0.2, which is a brand-new major version (not a fluke — it's genuinely `latest` on npm as of now) that removed the `baseUrl` compiler option outright. The Module Federation type-generation plugin auto-generates a tsconfig that uses `baseUrl`, so builds failed with `TS5102: Option 'baseUrl' has been removed`. The wider Nx/Rspack/Module-Federation ecosystem isn't caught up with TS7 yet, so pinned `typescript` down to `5.9.3` (latest stable 5.x) instead of chasing compatibility issues on a demo. This is a dependency-version decision, not a plan change.
+- False alarm during verification, worth recording so it doesn't look like a bug later: my first browser check of the orders app showed a blank page and looked broken. It wasn't — Rspack's dev server compiles each chunk lazily on first request, so the very first load of a fresh chunk can take a few seconds longer than a normal page load. A longer wait showed it rendering correctly. Nothing to fix, just a timing quirk of dev mode you may notice on the first load of a microfrontend each time you restart its dev server.

@@ -1,24 +1,27 @@
 {
-  "name": "micro-frontends-demo",
-  "version": "0.0.0",
-  "private": true,
-  "scripts": {
-    "shell": "nx serve shell"
-  },
-  "devDependencies": {
-    "@rspack/cli": "^2.1.4",
-    "@rspack/core": "^2.1.4",
-    "@rspack/dev-server": "^2.1.0",
-    "@rspack/plugin-react-refresh": "^2.0.2",
-    "@types/node": "^26.1.1",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "nx": "^23.1.0",
-    "react-refresh": "^0.18.0",
-    "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
-  }
+    "name": "micro-frontends-demo",
+    "version": "0.0.0",
+    "private": true,
+    "scripts": {
+        "shell": "nx serve shell",
+        "users": "nx serve users",
+        "orders": "nx serve orders"
+    },
+    "devDependencies": {
+        "@module-federation/enhanced": "^2.8.0",
+        "@rspack/cli": "^2.1.4",
+        "@rspack/core": "^2.1.4",
+        "@rspack/dev-server": "^2.1.0",
+        "@rspack/plugin-react-refresh": "^2.0.2",
+        "@types/node": "^26.1.1",
+        "@types/react": "^19.2.17",
+        "@types/react-dom": "^19.2.3",
+        "nx": "^23.1.0",
+        "react-refresh": "^0.18.0",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7"
+    }
 }
