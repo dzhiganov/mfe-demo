@@ -1,0 +1,80 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1a1a1a;
+  background: #f5f6f8;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  height: 56px;
+  background: #1f2937;
+  color: #fff;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.env-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #374151;
+  color: #9ca3af;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.profile {
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar {
+  width: 200px;
+  padding: 16px;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.sidebar-placeholder {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9ca3af;
+}
+
+.content {
+  flex: 1;
+  padding: 32px;
+  overflow: auto;
+}
+
+.content h1 {
+  margin-top: 0;
+}
