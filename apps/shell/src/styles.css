@@ -49,6 +49,20 @@ body {
   color: #d1d5db;
 }
 
+.logout-link {
+  background: none;
+  border: none;
+  color: #d1d5db;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.logout-link:hover {
+  color: #fff;
+}
+
 .body {
   display: flex;
   flex: 1;

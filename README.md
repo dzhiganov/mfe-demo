@@ -22,9 +22,14 @@ pnpm install
 pnpm dev   # runs shell + users + orders together
 ```
 
-Then open `http://localhost:4200`: the sidebar is built from
-`apps/shell/public/manifest.json`, and clicking a link loads that
-microfrontend into the content area at runtime.
+Then open `http://localhost:4200`. Log in with one of the test accounts
+(auth is mocked — there's no real backend):
+
+- `admin@example.com` / `password` — admin role
+- `viewer@example.com` / `password` — viewer role
+
+The sidebar is built from `apps/shell/public/manifest.json`, and clicking
+a link loads that microfrontend into the content area at runtime.
 
 To run one app on its own instead (e.g. while developing just one
 microfrontend, with no shell involved — standalone mode):

@@ -1,31 +1,37 @@
 {
-    "name": "micro-frontends-demo",
-    "version": "0.0.0",
-    "private": true,
-    "scripts": {
-        "dev": "nx run-many --target=serve --projects=shell,users,orders --parallel",
-        "shell": "nx serve shell",
-        "users": "nx serve users",
-        "orders": "nx serve orders"
-    },
-    "devDependencies": {
-        "@module-federation/enhanced": "^2.8.0",
-        "@rspack/cli": "^2.1.4",
-        "@rspack/core": "^2.1.4",
-        "@rspack/dev-server": "^2.1.0",
-        "@rspack/plugin-react-refresh": "^2.0.2",
-        "@types/node": "^26.1.1",
-        "@types/react": "^19.2.17",
-        "@types/react-dom": "^19.2.3",
-        "nx": "^23.1.0",
-        "react-refresh": "^0.18.0",
-        "typescript": "^5.9.3"
-    },
-    "dependencies": {
-        "@module-federation/runtime": "^2.8.0",
-        "@radix-ui/react-tooltip": "^1.2.12",
-        "react": "^19.2.7",
-        "react-dom": "^19.2.7",
-        "react-router-dom": "^7.18.1"
-    }
+  "name": "micro-frontends-demo",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nx run-many --target=serve --projects=shell,users,orders --parallel",
+    "shell": "nx serve shell",
+    "users": "nx serve users",
+    "orders": "nx serve orders"
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.8.0",
+    "@rspack/cli": "^2.1.4",
+    "@rspack/core": "^2.1.4",
+    "@rspack/dev-server": "^2.1.0",
+    "@rspack/plugin-react-refresh": "^2.0.2",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "msw": "^2.15.0",
+    "nx": "^23.1.0",
+    "react-refresh": "^0.18.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@module-federation/runtime": "^2.8.0",
+    "@radix-ui/react-tooltip": "^1.2.12",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1"
+  },
+  "msw": {
+    "workerDirectory": [
+      "apps/shell/public"
+    ]
+  }
 }

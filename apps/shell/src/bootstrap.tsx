@@ -2,9 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { registerRemotes } from '@module-federation/runtime';
-import { _setSession } from '@advancedfrontend/auth-session/internal';
 import { App } from './App';
 import { fetchManifest } from './manifest';
+import { restoreSession } from './auth/login';
+import { worker } from './mocks/browser';
 import '@advancedfrontend/ui/tokens.css';
 import './styles.css';
 
@@ -14,14 +15,17 @@ async function main() {
     throw new Error('Root container #root not found');
   }
 
+  // No real backend in this demo, so the mock API worker always runs
+  // (RFC §3: auth is mocked in the browser with MSW).
+  await worker.start({ onUnhandledRequest: 'bypass' });
+
   const manifest = await fetchManifest();
   registerRemotes(
     manifest.microfrontends.map((mf) => ({ name: mf.name, entry: mf.entry })),
   );
 
-  // Placeholder session write to prove the shared singleton works end to
-  // end. Step 5 replaces this with a real login form and a mocked auth call.
-  _setSession({ id: 'temp-1', name: 'Temp Admin', roles: ['admin'] });
+  // Restore the session before any microfrontend mounts (RFC §7).
+  await restoreSession();
 
   createRoot(container).render(
     <StrictMode>

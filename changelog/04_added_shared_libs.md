@@ -1,4 +1,4 @@
-# 03 — Added shared libs (auth, contracts and UI-kit)
+# 04 — Added shared libs (auth, contracts and UI-kit)
 
 1. Added 3 new libs
   - libs/contracts — shared types (User, Role) + the typed event-bus helper.
