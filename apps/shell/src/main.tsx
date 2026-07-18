@@ -1,15 +1,4 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App';
-import './styles.css';
-
-const container = document.getElementById('root');
-if (!container) {
-  throw new Error('Root container #root not found');
-}
-
-createRoot(container).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// Module Federation needs an async boundary before any shared module
+// (react, react-dom) is touched, so the real entry work happens in
+// ./bootstrap and this file only dynamically imports it.
+import('./bootstrap');

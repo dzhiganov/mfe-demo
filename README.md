@@ -19,13 +19,21 @@ Everything runs locally — each app on its own dev port. No cloud infra.
 
 ```bash
 pnpm install
+pnpm dev   # runs shell + users + orders together
+```
+
+Then open `http://localhost:4200`: the sidebar is built from
+`apps/shell/public/manifest.json`, and clicking a link loads that
+microfrontend into the content area at runtime.
+
+To run one app on its own instead (e.g. while developing just one
+microfrontend, with no shell involved — standalone mode):
+
+```bash
 pnpm shell    # http://localhost:4200 — container app
 pnpm users    # http://localhost:4201 — Team A, standalone
 pnpm orders   # http://localhost:4202 — Team B, standalone
 ```
-
-Each can run on its own — the shell doesn't yet load the microfrontends
-(that's wired up in a later step).
 
 ## Layout
 

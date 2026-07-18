@@ -1,4 +1,8 @@
-export function App() {
+import { NavLink, Route, Routes } from 'react-router-dom';
+import type { ManifestEntry } from './manifest';
+import { RemoteMount } from './RemoteMount';
+
+export function App({ microfrontends }: { microfrontends: ManifestEntry[] }) {
   return (
     <div className="app">
       <header className="header">
@@ -9,15 +13,30 @@ export function App() {
       </header>
       <div className="body">
         <nav className="sidebar">
-          {/* Sidebar is built from the manifest in a later step (RFC §6). */}
-          <span className="sidebar-placeholder">Navigation</span>
+          {microfrontends.map((mf) => (
+            <NavLink
+              key={mf.name}
+              to={mf.route}
+              className={({ isActive }) => `sidebar-link${isActive ? ' sidebar-link--active' : ''}`}
+            >
+              {mf.navLabel}
+            </NavLink>
+          ))}
         </nav>
         <main className="content">
-          <h1>Hello, Backoffice 👋</h1>
-          <p>
-            This is the shell frame. Microfrontends will mount in this content
-            area once the manifest and Module Federation are wired up.
-          </p>
+          <Routes>
+            <Route
+              path="/"
+              element={<p>Select a section from the sidebar.</p>}
+            />
+            {microfrontends.map((mf) => (
+              <Route
+                key={mf.name}
+                path={`${mf.route}/*`}
+                element={<RemoteMount remoteName={mf.name} />}
+              />
+            ))}
+          </Routes>
         </main>
       </div>
     </div>

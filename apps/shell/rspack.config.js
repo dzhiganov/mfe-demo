@@ -1,5 +1,6 @@
 const path = require('path');
 const rspack = require('@rspack/core');
+const { ModuleFederationPlugin } = require('@module-federation/enhanced/rspack');
 const { ReactRefreshRspackPlugin } = require('@rspack/plugin-react-refresh');
 
 const isDev = process.env.NODE_ENV !== 'production';
@@ -12,6 +13,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, '../../dist/apps/shell'),
     publicPath: 'auto',
+    uniqueName: 'shell',
     clean: true,
   },
   resolve: {
@@ -45,11 +47,23 @@ module.exports = {
   },
   plugins: [
     new rspack.HtmlRspackPlugin({ template: './src/index.html' }),
+    new rspack.CopyRspackPlugin({
+      patterns: [{ from: 'public', to: '.' }],
+    }),
+    new ModuleFederationPlugin({
+      name: 'shell',
+      shared: {
+        react: { singleton: true, requiredVersion: false },
+        'react-dom': { singleton: true, requiredVersion: false },
+        'react-router-dom': { singleton: true, requiredVersion: false },
+      },
+    }),
     isDev && new ReactRefreshRspackPlugin(),
   ].filter(Boolean),
   devServer: {
     port: 4200,
     historyApiFallback: true,
     hot: true,
+    static: { directory: path.resolve(__dirname, 'public') },
   },
 };

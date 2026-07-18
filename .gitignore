@@ -4,6 +4,7 @@ tmp/
 .nx/
 .omc/
 .mf/
+@mf-types/
 *.log
 .DS_Store
 .env

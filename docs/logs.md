@@ -60,3 +60,21 @@ Format per entry: **what was done**, and **what changed vs the plan** (only when
 **Notes**
 - Real bug hit and fixed: `pnpm add typescript` pulled in TypeScript 7.0.2, which is a brand-new major version (not a fluke — it's genuinely `latest` on npm as of now) that removed the `baseUrl` compiler option outright. The Module Federation type-generation plugin auto-generates a tsconfig that uses `baseUrl`, so builds failed with `TS5102: Option 'baseUrl' has been removed`. The wider Nx/Rspack/Module-Federation ecosystem isn't caught up with TS7 yet, so pinned `typescript` down to `5.9.3` (latest stable 5.x) instead of chasing compatibility issues on a demo. This is a dependency-version decision, not a plan change.
 - False alarm during verification, worth recording so it doesn't look like a bug later: my first browser check of the orders app showed a blank page and looked broken. It wasn't — Rspack's dev server compiles each chunk lazily on first request, so the very first load of a fresh chunk can take a few seconds longer than a normal page load. A longer wait showed it rendering correctly. Nothing to fix, just a timing quirk of dev mode you may notice on the first load of a microfrontend each time you restart its dev server.
+
+---
+
+## Step 3 — Shell loads microfrontends through the manifest
+
+**What was done**
+- `apps/shell/public/manifest.json`: the local stand-in for the RFC's S3-hosted manifest (§6) — lists each microfrontend's name, its `remoteEntry.js` URL, its route, and its sidebar label.
+- On startup the shell fetches that manifest, then calls `registerRemotes()` from `@module-federation/runtime` with the entries it finds — nothing about `users` or `orders` is hard-coded into the shell's build.
+- Sidebar is generated from the manifest (one link per entry); React Router owns the top-level routes (`/users/*`, `/orders/*`), and navigating to one calls `loadRemote()` to fetch and mount that microfrontend's exposed `Root` component in the content area.
+- The shell is now itself a Module Federation host (previously it was a plain app) so it can share one copy of `react`, `react-dom`, and `react-router-dom` with whatever it loads, per RFC §13.
+- Verified for real, end to end, with a scripted headless-browser session (not just curl): loaded the shell with all three dev servers running, confirmed the sidebar shows "Users"/"Orders" from the manifest, clicked between them and watched the content area swap to the right microfrontend, and did a hard page reload on `/orders` directly to confirm the remote registration also works on a fresh load, not just client-side navigation. No console or page errors, including no duplicate-React warnings, which confirms the singleton sharing is actually working and not silently loading two copies.
+- Bonus proof the RFC's "type-checked cross-MF calls" claim (§4) is real, not aspirational: after registering the remotes, Module Federation's tooling auto-downloaded TypeScript type declarations for `users/Root` and `orders/Root` from the running dev servers into the shell's project. Confirmed it's a generated artifact (gitignored), not something to hand-maintain.
+
+**What changed vs the plan**
+- Nothing structural — exactly what step 3 scoped: manifest-driven discovery, sidebar from manifest, routing to the right microfrontend. No shared libraries yet (`libs/auth-session`, `libs/ui`, `libs/contracts` are step 4).
+
+**Notes**
+- Hit a leftover-process issue during my own verification, not a bug in the app: dev servers from earlier testing sessions were still holding ports 4200–4202, so the new ones failed to start with `EADDRINUSE`. Killed the stale processes and restarted cleanly. Worth knowing if you ever see the same error running these commands yourself after a crashed session.
