@@ -14,7 +14,12 @@ module.exports = {
     devtool: isDev ? "source-map" : false,
     output: {
         path: path.resolve(__dirname, "../../dist/apps/shell"),
-        publicPath: "auto",
+        // Not 'auto': the shell's index.html is served for every client-side
+        // route via historyApiFallback, so a page freshly loaded at a nested
+        // path (e.g. /orders/1 — a duplicated tab, a hard refresh, a shared
+        // link) must still resolve main.js to the site root, not relative
+        // to that path.
+        publicPath: "/",
         uniqueName: "shell",
         clean: true,
     },

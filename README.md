@@ -36,6 +36,10 @@ a detail page. Log in as admin to see the action buttons (deactivate a
 user, refund/cancel an order); log in as viewer to see the same screens
 read-only.
 
+Deactivating a user (as admin) is a small cross-team demo on its own:
+a notification appears in the header, and Orders refreshes its own data —
+neither team's code imports the other, they just react to the same event.
+
 To run one app on its own instead (e.g. while developing just one
 microfrontend, with no shell involved — standalone mode):
 

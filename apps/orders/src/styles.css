@@ -7,7 +7,12 @@
   margin-top: 0;
 }
 
-.orders-hint {
-  text-decoration: underline dotted;
-  cursor: help;
+.orders-event-banner {
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
 }

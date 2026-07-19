@@ -6,6 +6,7 @@ import { useSession } from '@advancedfrontend/auth-session';
 import { Button } from '@advancedfrontend/ui';
 import { useUsersFilters } from './store';
 import { activateUser, deactivateUser, fetchUsers } from './api';
+import { emitUserDeactivated } from './events';
 import type { UserRecord } from './mocks/handlers';
 import styles from './UsersTable.module.css';
 
@@ -13,8 +14,8 @@ const PAGE_SIZE = 10;
 const columnHelper = createColumnHelper<UserRecord>();
 
 export function UsersTable() {
-  const { user } = useSession();
-  const isAdmin = user?.roles.includes('admin') ?? false;
+  const { user: sessionUser } = useSession();
+  const isAdmin = sessionUser?.roles.includes('admin') ?? false;
   const { search, status, page, setSearch, setStatus, setPage } = useUsersFilters();
   const queryClient = useQueryClient();
 
@@ -25,7 +26,13 @@ export function UsersTable() {
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['users'] });
   const activate = useMutation({ mutationFn: activateUser, onSuccess: invalidate });
-  const deactivate = useMutation({ mutationFn: deactivateUser, onSuccess: invalidate });
+  const deactivate = useMutation({
+    mutationFn: deactivateUser,
+    onSuccess: (updatedUser) => {
+      invalidate();
+      emitUserDeactivated(updatedUser, sessionUser);
+    },
+  });
 
   const columns = useMemo(() => {
     const base: ColumnDef<UserRecord, any>[] = [

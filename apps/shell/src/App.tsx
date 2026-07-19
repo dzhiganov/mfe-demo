@@ -4,6 +4,7 @@ import type { ManifestEntry } from "./manifest";
 import { RemoteMount } from "./RemoteMount";
 import { LoginForm } from "./auth/LoginForm";
 import { logout } from "./auth/login";
+import { NotificationCenter } from "./NotificationCenter";
 
 export function App({ microfrontends }: { microfrontends: ManifestEntry[] }) {
     const { user, isAuthenticated } = useSession();
@@ -18,6 +19,7 @@ export function App({ microfrontends }: { microfrontends: ManifestEntry[] }) {
                 <span className="logo">Backoffice</span>
                 <span className="env-badge">local</span>
                 <span className="spacer" />
+                <NotificationCenter />
                 <span className="profile">{user?.name}</span>
                 <button className="logout-link" onClick={logout}>
                     Log out

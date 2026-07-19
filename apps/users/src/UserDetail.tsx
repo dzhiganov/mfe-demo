@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from '@advancedfrontend/auth-session';
 import { Button } from '@advancedfrontend/ui';
 import { activateUser, deactivateUser, fetchUser, setUserRole } from './api';
+import { emitUserDeactivated } from './events';
 import type { Role } from '@advancedfrontend/contracts';
 import styles from './UsersTable.module.css';
 
@@ -22,7 +23,13 @@ export function UserDetail() {
     queryClient.invalidateQueries({ queryKey: ['users'] });
   };
   const activate = useMutation({ mutationFn: activateUser, onSuccess: invalidate });
-  const deactivate = useMutation({ mutationFn: deactivateUser, onSuccess: invalidate });
+  const deactivate = useMutation({
+    mutationFn: deactivateUser,
+    onSuccess: (updatedUser) => {
+      invalidate();
+      emitUserDeactivated(updatedUser, sessionUser);
+    },
+  });
   const changeRole = useMutation({
     mutationFn: (role: Role) => setUserRole(id as string, role),
     onSuccess: invalidate,
