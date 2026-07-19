@@ -1,15 +1,21 @@
-import { useSession } from '@advancedfrontend/auth-session';
-import { Button } from '@advancedfrontend/ui';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Route, Routes } from 'react-router-dom';
+import { UsersTable } from './UsersTable';
+import { UserDetail } from './UserDetail';
 import './styles.css';
 
+const queryClient = new QueryClient();
+
 export function Root() {
-  const { user } = useSession();
   return (
-    <div className="mfRoot">
-      <h1>Users</h1>
-      <p>User Management microfrontend — Team A.</p>
-      <p>Signed in as: {user ? user.name : 'nobody yet'}</p>
-      <Button onClick={() => alert('Users action button clicked')}>Do something</Button>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <div className="mfRoot">
+        <h1>Users</h1>
+        <Routes>
+          <Route index element={<UsersTable />} />
+          <Route path=":id" element={<UserDetail />} />
+        </Routes>
+      </div>
+    </QueryClientProvider>
   );
 }

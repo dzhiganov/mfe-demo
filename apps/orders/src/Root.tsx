@@ -1,22 +1,21 @@
-import type { AppEvents } from '@advancedfrontend/contracts';
-import { Tooltip } from '@advancedfrontend/ui';
-import './styles.css';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Route, Routes } from "react-router-dom";
+import { OrdersTable } from "./OrdersTable";
+import { OrderDetail } from "./OrderDetail";
+import "./styles.css";
 
-type DeactivatedPayload = AppEvents['user:deactivated'];
-
-function describeDeactivation(payload: DeactivatedPayload) {
-  return `${payload.userName} was deactivated by ${payload.by}`;
-}
+const queryClient = new QueryClient();
 
 export function Root() {
-  const preview = describeDeactivation({ userId: '1', userName: 'Jane Doe', by: 'Admin' });
-  return (
-    <div className="mfRoot">
-      <h1>Orders</h1>
-      <p>Order Management microfrontend — Team B.</p>
-      <Tooltip label={preview}>
-        <span className="orders-hint">Hover to preview an event payload</span>
-      </Tooltip>
-    </div>
-  );
+    return (
+        <QueryClientProvider client={queryClient}>
+            <div className="mfRoot">
+                <h1>Orders</h1>
+                <Routes>
+                    <Route index element={<OrdersTable />} />
+                    <Route path=":id" element={<OrderDetail />} />
+                </Routes>
+            </div>
+        </QueryClientProvider>
+    );
 }

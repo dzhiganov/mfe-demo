@@ -1,22 +1,22 @@
 {
-  "name": "orders",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "projectType": "application",
-  "sourceRoot": "apps/orders/src",
-  "tags": ["scope:orders"],
-  "targets": {
-    "serve": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "rspack serve -c apps/orders/rspack.config.js"
-      }
-    },
-    "build": {
-      "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/dist/apps/orders"],
-      "options": {
-        "command": "rspack build -c apps/orders/rspack.config.js"
-      }
+    "name": "orders",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "projectType": "application",
+    "sourceRoot": "apps/orders/src",
+    "tags": ["scope:orders"],
+    "targets": {
+        "serve": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "rspack serve -c apps/orders/rspack.config.js"
+            }
+        },
+        "build": {
+            "executor": "nx:run-commands",
+            "outputs": ["{workspaceRoot}/dist/apps/orders"],
+            "options": {
+                "command": "rspack build -c apps/orders/rspack.config.js"
+            }
+        }
     }
-  }
 }

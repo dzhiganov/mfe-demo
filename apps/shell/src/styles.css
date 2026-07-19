@@ -1,107 +1,112 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: #1a1a1a;
-  background: #f5f6f8;
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        sans-serif;
+    color: #1a1a1a;
+    background: #f5f6f8;
 }
 
 .app {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
 }
 
 .header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 20px;
-  height: 56px;
-  background: #1f2937;
-  color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    height: 56px;
+    background: #1f2937;
+    color: #fff;
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 18px;
+    font-weight: 700;
+    font-size: 18px;
 }
 
 .env-badge {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: #374151;
-  color: #9ca3af;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #374151;
+    color: #9ca3af;
 }
 
 .spacer {
-  flex: 1;
+    flex: 1;
 }
 
 .profile {
-  font-size: 14px;
-  color: #d1d5db;
+    font-size: 14px;
+    color: #d1d5db;
 }
 
 .logout-link {
-  background: none;
-  border: none;
-  color: #d1d5db;
-  font-size: 13px;
-  text-decoration: underline;
-  cursor: pointer;
-  padding: 0;
+    background: none;
+    border: none;
+    color: #d1d5db;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
 }
 
 .logout-link:hover {
-  color: #fff;
+    color: #fff;
 }
 
 .body {
-  display: flex;
-  flex: 1;
-  min-height: 0;
+    display: flex;
+    flex: 1;
+    min-height: 0;
 }
 
 .sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 200px;
-  padding: 16px;
-  background: #fff;
-  border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 200px;
+    padding: 16px;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
 }
 
 .sidebar-link {
-  padding: 8px 12px;
-  border-radius: 6px;
-  color: #374151;
-  text-decoration: none;
-  font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 14px;
 }
 
 .sidebar-link:hover {
-  background: #f3f4f6;
+    background: #f3f4f6;
 }
 
 .sidebar-link--active {
-  background: #e5e7eb;
-  font-weight: 600;
+    background: #e5e7eb;
+    font-weight: 600;
 }
 
 .content {
-  flex: 1;
-  padding: 32px;
-  overflow: auto;
+    flex: 1;
+    padding: 32px;
+    overflow: auto;
 }
 
 .content h1 {
-  margin-top: 0;
+    margin-top: 0;
 }

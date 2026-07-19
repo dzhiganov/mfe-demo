@@ -1,22 +1,22 @@
 {
-  "name": "shell",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "projectType": "application",
-  "sourceRoot": "apps/shell/src",
-  "tags": ["scope:shell"],
-  "targets": {
-    "serve": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "rspack serve -c apps/shell/rspack.config.js"
-      }
-    },
-    "build": {
-      "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/dist/apps/shell"],
-      "options": {
-        "command": "rspack build -c apps/shell/rspack.config.js"
-      }
+    "name": "shell",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "projectType": "application",
+    "sourceRoot": "apps/shell/src",
+    "tags": ["scope:shell"],
+    "targets": {
+        "serve": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "rspack serve -c apps/shell/rspack.config.js"
+            }
+        },
+        "build": {
+            "executor": "nx:run-commands",
+            "outputs": ["{workspaceRoot}/dist/apps/shell"],
+            "options": {
+                "command": "rspack build -c apps/shell/rspack.config.js"
+            }
+        }
     }
-  }
 }

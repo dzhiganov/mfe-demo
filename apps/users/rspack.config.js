@@ -46,8 +46,14 @@ module.exports = {
         },
       },
       {
-        test: /\.css$/,
-        type: 'css',
+        oneOf: [
+          {
+            test: /\.module\.css$/,
+            type: 'css/module',
+            parser: { namedExports: false },
+          },
+          { test: /\.css$/, type: 'css' },
+        ],
       },
     ],
   },
@@ -58,10 +64,12 @@ module.exports = {
       filename: 'remoteEntry.js',
       exposes: {
         './Root': './src/Root.tsx',
+        './mockHandlers': './src/mocks/handlers.ts',
       },
       shared: {
         react: { singleton: true, requiredVersion: false },
         'react-dom': { singleton: true, requiredVersion: false },
+        'react-router-dom': { singleton: true, requiredVersion: false },
         '@advancedfrontend/auth-session': { singleton: true, requiredVersion: false },
       },
     }),

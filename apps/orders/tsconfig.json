@@ -1,9 +1,9 @@
 {
-  "extends": "../../tsconfig.base.json",
-  "compilerOptions": {
-    "outDir": "../../dist/out-tsc/orders",
-    "types": ["node"],
-    "rootDir": "../.."
-  },
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "outDir": "../../dist/out-tsc/orders",
+        "types": ["node"],
+        "rootDir": "../.."
+    },
+    "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

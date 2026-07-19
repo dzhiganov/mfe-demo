@@ -1,50 +1,50 @@
 .login-screen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: var(--color-bg);
 }
 
 .login-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  width: 320px;
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 320px;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
 }
 
 .login-form h1 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-lg);
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-lg);
 }
 
 .login-form label {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
 }
 
 .login-form input {
-  padding: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  font-size: var(--font-size-base);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: var(--font-size-base);
 }
 
 .login-error {
-  margin: 0;
-  color: #dc2626;
-  font-size: var(--font-size-sm);
+    margin: 0;
+    color: #dc2626;
+    font-size: var(--font-size-sm);
 }
 
 .login-hint {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
 }

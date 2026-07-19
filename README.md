@@ -31,6 +31,11 @@ Then open `http://localhost:4200`. Log in with one of the test accounts
 The sidebar is built from `apps/shell/public/manifest.json`, and clicking
 a link loads that microfrontend into the content area at runtime.
 
+Both sections have a working table (search, status filter, pagination) and
+a detail page. Log in as admin to see the action buttons (deactivate a
+user, refund/cancel an order); log in as viewer to see the same screens
+read-only.
+
 To run one app on its own instead (e.g. while developing just one
 microfrontend, with no shell involved — standalone mode):
 
