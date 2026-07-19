@@ -24,7 +24,12 @@ async function main() {
         })),
     );
 
-    const remoteHandlerLists = await Promise.all(
+    // A microfrontend that fails to load must not take the rest of the
+    // app down with it (RFC §12) — including at startup, before anything
+    // has even rendered yet. Promise.allSettled (not Promise.all) means
+    // one broken entry in the manifest only loses that microfrontend's
+    // mock handlers, not the shell's ability to boot at all.
+    const remoteHandlerResults = await Promise.allSettled(
         manifest.microfrontends.map(async (mf) => {
             const mod = await loadRemote<{ handlers: RequestHandler[] }>(
                 `${mf.name}/mockHandlers`,
@@ -32,6 +37,16 @@ async function main() {
             return mod?.handlers ?? [];
         }),
     );
+    const remoteHandlerLists = remoteHandlerResults.map((result, i) => {
+        if (result.status === "rejected") {
+            console.error(
+                `Failed to load mock handlers for "${manifest.microfrontends[i].name}":`,
+                result.reason,
+            );
+            return [];
+        }
+        return result.value;
+    });
     const worker = createWorker(remoteHandlerLists.flat());
     await worker.start({ onUnhandledRequest: "bypass" });
 

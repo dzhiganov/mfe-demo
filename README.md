@@ -40,6 +40,12 @@ Deactivating a user (as admin) is a small cross-team demo on its own:
 a notification appears in the header, and Orders refreshes its own data —
 neither team's code imports the other, they just react to the same event.
 
+Try breaking a microfrontend on purpose: edit
+`apps/shell/public/manifest.json` and change `orders`' `entry` to a wrong
+URL. Orders shows a "temporarily unavailable" fallback with a Retry
+button, while the shell, sidebar, header, and Users keep working
+completely normally — one team's broken deploy can't take the app down.
+
 To run one app on its own instead (e.g. while developing just one
 microfrontend, with no shell involved — standalone mode):
 

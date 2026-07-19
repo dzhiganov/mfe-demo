@@ -170,3 +170,35 @@ body {
 .content h1 {
     margin-top: 0;
 }
+
+.mf-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #991b1b;
+    max-width: 420px;
+}
+
+.mf-fallback p {
+    margin: 0;
+}
+
+.mf-fallback button {
+    padding: 6px 14px;
+    border: 1px solid #991b1b;
+    border-radius: 6px;
+    background: #fff;
+    color: #991b1b;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.mf-fallback button:hover {
+    background: #991b1b;
+    color: #fff;
+}
