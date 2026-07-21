@@ -3,10 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "nx run-many --target=serve --projects=shell,users,orders --parallel",
+    "dev": "nx run-many --target=serve --projects=shell,users,orders,audit-log --parallel=4",
     "shell": "nx serve shell",
     "users": "nx serve users",
-    "orders": "nx serve orders"
+    "orders": "nx serve orders",
+    "audit-log": "nx serve audit-log"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

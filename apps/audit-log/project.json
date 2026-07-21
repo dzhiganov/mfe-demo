@@ -1,0 +1,22 @@
+{
+  "name": "audit-log",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/audit-log/src",
+  "tags": ["scope:audit-log"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "rspack serve -c apps/audit-log/rspack.config.js"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/audit-log"],
+      "options": {
+        "command": "rspack build -c apps/audit-log/rspack.config.js"
+      }
+    }
+  }
+}
