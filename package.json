@@ -9,7 +9,10 @@
     "orders": "nx serve orders"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@module-federation/enhanced": "^2.8.0",
+    "@nx/eslint": "23.1.0",
+    "@nx/eslint-plugin": "23.1.0",
     "@rspack/cli": "^2.1.4",
     "@rspack/core": "^2.1.4",
     "@rspack/dev-server": "^2.1.0",
@@ -17,10 +20,12 @@
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "eslint": "10",
     "msw": "^2.15.0",
     "nx": "^23.1.0",
     "react-refresh": "^0.18.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8"
   },
   "dependencies": {
     "@module-federation/runtime": "^2.8.0",

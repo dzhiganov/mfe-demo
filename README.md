@@ -71,3 +71,16 @@ libs/
 The libraries in `libs/` aren't separate packages — they're imported by
 each app via a path alias (`@advancedfrontend/contracts`, `@advancedfrontend/ui`,
 `@advancedfrontend/auth-session`), same source file every time.
+
+## Enforced, not just documented
+
+```bash
+pnpm nx lint users        # or orders, shell, ui, contracts, auth-session
+pnpm nx run-many --target=lint --all
+pnpm nx show projects --affected   # only the projects touched by your changes
+```
+
+`users` and `orders` can't import each other's source, or the shell's —
+only from `libs/*` — and can't import plain global CSS, only CSS Modules.
+Both are real lint errors (`@nx/enforce-module-boundaries` and a scoped
+`no-restricted-imports` rule), not just written down in the RFC.

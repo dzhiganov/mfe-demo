@@ -10,7 +10,7 @@ export function App({ microfrontends }: { microfrontends: ManifestEntry[] }) {
     const { user, isAuthenticated } = useSession();
 
     if (!isAuthenticated) {
-        return <LoginForm onSuccess={() => {}} />;
+        return <LoginForm />;
     }
 
     return (

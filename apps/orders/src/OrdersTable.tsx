@@ -43,6 +43,7 @@ export function OrdersTable() {
     });
 
     const columns = useMemo(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- `unknown` here breaks Module Federation's DTS generation for this exposed component (see docs/logs.md)
         const base: ColumnDef<OrderRecord, any>[] = [
             columnHelper.accessor("id", {
                 header: "Order",

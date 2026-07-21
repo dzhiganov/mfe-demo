@@ -4,7 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import { on } from "@advancedfrontend/contracts";
 import { OrdersTable } from "./OrdersTable";
 import { OrderDetail } from "./OrderDetail";
-import "./styles.css";
+import styles from "./Root.module.css";
 
 const queryClient = new QueryClient();
 
@@ -31,10 +31,10 @@ export function Root() {
 
     return (
         <QueryClientProvider client={queryClient}>
-            <div className="mfRoot">
+            <div className={styles.root}>
                 <h1>Orders</h1>
                 {banner && (
-                    <p className="orders-event-banner" onClick={() => setBanner(null)}>
+                    <p className={styles.eventBanner} onClick={() => setBanner(null)}>
                         {banner}
                     </p>
                 )}

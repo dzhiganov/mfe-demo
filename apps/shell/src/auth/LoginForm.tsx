@@ -3,7 +3,7 @@ import { Button } from "@advancedfrontend/ui";
 import { login } from "./login";
 import "./LoginForm.css";
 
-export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
+export function LoginForm() {
     const [email, setEmail] = useState("admin@example.com");
     const [password, setPassword] = useState("password");
     const [error, setError] = useState<string | null>(null);
@@ -14,8 +14,9 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
         setError(null);
         setSubmitting(true);
         try {
+            // No onSuccess callback needed: App re-renders on its own once
+            // useSession() picks up the new session (useSyncExternalStore).
             await login(email, password);
-            onSuccess();
         } catch {
             setError("Invalid email or password");
         } finally {
