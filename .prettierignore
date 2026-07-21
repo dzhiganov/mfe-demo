@@ -1,0 +1,8 @@
+dist
+node_modules
+.nx
+.omc
+.mf
+@mf-types
+pnpm-lock.yaml
+apps/*/public/mockServiceWorker.js

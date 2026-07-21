@@ -9,19 +9,13 @@
     }
   ],
   "namedInputs": {
-    "default": [
-      "{projectRoot}/**/*"
-    ],
-    "production": [
-      "default"
-    ]
+    "default": ["{projectRoot}/**/*"],
+    "production": ["default"]
   },
   "targetDefaults": {
     "build": {
       "cache": true,
-      "inputs": [
-        "production"
-      ]
+      "inputs": ["production"]
     }
   },
   "analytics": false

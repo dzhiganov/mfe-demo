@@ -7,7 +7,9 @@
     "shell": "nx serve shell",
     "users": "nx serve users",
     "orders": "nx serve orders",
-    "audit-log": "nx serve audit-log"
+    "audit-log": "nx serve audit-log",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -22,8 +24,10 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "eslint": "10",
+    "eslint-config-prettier": "^10.1.8",
     "msw": "^2.15.0",
     "nx": "^23.1.0",
+    "prettier": "^3.9.6",
     "react-refresh": "^0.18.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "8"

@@ -3,7 +3,12 @@ import type { UserRecord } from './mocks/handlers';
 
 export type UsersPage = { items: UserRecord[]; total: number };
 
-export function fetchUsers(params: { search: string; status: string; page: number; pageSize: number }) {
+export function fetchUsers(params: {
+  search: string;
+  status: string;
+  page: number;
+  pageSize: number;
+}) {
   const qs = new URLSearchParams({
     search: params.search,
     status: params.status,

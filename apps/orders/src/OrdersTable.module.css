@@ -1,47 +1,47 @@
 .toolbar {
-    display: flex;
-    gap: var(--space-2);
-    margin-bottom: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .toolbar input,
 .toolbar select {
-    padding: var(--space-2);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    font-size: var(--font-size-base);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--font-size-base);
 }
 
 .table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--font-size-base);
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-base);
 }
 
 .table th,
 .table td {
-    text-align: left;
-    padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .table th {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
 }
 
 .pagination {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-    font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
 }
 
 .detailActions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }

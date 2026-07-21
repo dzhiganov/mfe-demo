@@ -9,8 +9,30 @@ export type UserRecord = {
   status: 'active' | 'inactive';
 };
 
-const FIRST_NAMES = ['Ada', 'Grace', 'Alan', 'Barbara', 'Linus', 'Margaret', 'Dennis', 'Katherine', 'Tim', 'Radia'];
-const LAST_NAMES = ['Lovelace', 'Hopper', 'Turing', 'Liskov', 'Torvalds', 'Hamilton', 'Ritchie', 'Johnson', 'Berners-Lee', 'Perlman'];
+const FIRST_NAMES = [
+  'Ada',
+  'Grace',
+  'Alan',
+  'Barbara',
+  'Linus',
+  'Margaret',
+  'Dennis',
+  'Katherine',
+  'Tim',
+  'Radia',
+];
+const LAST_NAMES = [
+  'Lovelace',
+  'Hopper',
+  'Turing',
+  'Liskov',
+  'Torvalds',
+  'Hamilton',
+  'Ritchie',
+  'Johnson',
+  'Berners-Lee',
+  'Perlman',
+];
 
 function buildSeedUsers(): UserRecord[] {
   const users: UserRecord[] = [];
@@ -43,7 +65,8 @@ export const handlers = [
     const pageSize = Number(url.searchParams.get('pageSize') ?? '10');
 
     const filtered = users.filter((u) => {
-      const matchesSearch = !search || u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search);
+      const matchesSearch =
+        !search || u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search);
       const matchesStatus = !status || status === 'all' || u.status === status;
       return matchesSearch && matchesStatus;
     });

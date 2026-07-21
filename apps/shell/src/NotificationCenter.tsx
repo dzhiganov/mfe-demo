@@ -25,7 +25,10 @@ export function NotificationCenter() {
   return (
     <div className="notification-center">
       <button className="notification-bell" onClick={() => setOpen((v) => !v)}>
-        🔔{notifications.length > 0 && <span className="notification-badge">{notifications.length}</span>}
+        🔔
+        {notifications.length > 0 && (
+          <span className="notification-badge">{notifications.length}</span>
+        )}
       </button>
       {open && (
         <div className="notification-list">

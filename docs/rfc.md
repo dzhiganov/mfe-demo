@@ -40,18 +40,18 @@ This is a demo project. Its purpose is to demonstrate the architecture. Simplifi
 
 ## 4. Tech stack
 
-| Layer | Choice | Why |
-|---|---|---|
-| Composition | Module Federation 2.0 | Loads microfrontends at page load in the browser (see §1), which is what enables independent deploys. Version 2.0 also generates TypeScript types for code exposed by microfrontends, so cross-MF calls are type-checked. |
-| Bundler | Rspack | Module Federation 2.0 is developed by the same team as Rspack, so support is first-class and new MF features arrive there first. Rspack uses the same configuration format as webpack, so existing webpack knowledge, documentation, and plugins apply. It is significantly faster than webpack (the project's own benchmarks claim around 10x; independent reports confirm large speedups, exact numbers vary by project). |
-| UI framework | React 19, used by the shell and by both microfrontends | |
-| Monorepo tool | Nx | Generators that scaffold the Module Federation setup; local dev mode where only the microfrontend you are working on is compiled from source and the others are served as prebuilt static files (keeps local dev fast); lint rules that make imports across team boundaries a build error; `nx affected` in CI builds only projects impacted by a given change. |
-| Routing | React Router | The shell owns the top-level routes (`/users/*`, `/orders/*`) and decides which microfrontend to load. Everything below the prefix is routed inside the microfrontend. |
-| Client state | Zustand | Used for the shared session store and for each team's internal state. Chosen because a Zustand store does not depend on React context: it is a plain object in module scope, so it works even though the shell and microfrontends are rendered as separate React trees. (React context only flows within one tree, so context-based state managers break in this setup.) |
-| Server data | TanStack Query | Each microfrontend creates its own QueryClient and fetches its own data. Caches are intentionally not shared between teams. |
-| Styling | CSS Modules | Class names are hashed per file at build time, so two teams defining `.card` can never conflict. No runtime cost. |
-| Component library | Radix UI (headless) + TanStack Table | See §8. |
-| Hosting | S3 + CDN | Each application is a folder of static files. Deploying = uploading files to that application's folder. |
+| Layer             | Choice                                                 | Why                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Composition       | Module Federation 2.0                                  | Loads microfrontends at page load in the browser (see §1), which is what enables independent deploys. Version 2.0 also generates TypeScript types for code exposed by microfrontends, so cross-MF calls are type-checked.                                                                                                                                                                                                   |
+| Bundler           | Rspack                                                 | Module Federation 2.0 is developed by the same team as Rspack, so support is first-class and new MF features arrive there first. Rspack uses the same configuration format as webpack, so existing webpack knowledge, documentation, and plugins apply. It is significantly faster than webpack (the project's own benchmarks claim around 10x; independent reports confirm large speedups, exact numbers vary by project). |
+| UI framework      | React 19, used by the shell and by both microfrontends |                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Monorepo tool     | Nx                                                     | Generators that scaffold the Module Federation setup; local dev mode where only the microfrontend you are working on is compiled from source and the others are served as prebuilt static files (keeps local dev fast); lint rules that make imports across team boundaries a build error; `nx affected` in CI builds only projects impacted by a given change.                                                             |
+| Routing           | React Router                                           | The shell owns the top-level routes (`/users/*`, `/orders/*`) and decides which microfrontend to load. Everything below the prefix is routed inside the microfrontend.                                                                                                                                                                                                                                                      |
+| Client state      | Zustand                                                | Used for the shared session store and for each team's internal state. Chosen because a Zustand store does not depend on React context: it is a plain object in module scope, so it works even though the shell and microfrontends are rendered as separate React trees. (React context only flows within one tree, so context-based state managers break in this setup.)                                                    |
+| Server data       | TanStack Query                                         | Each microfrontend creates its own QueryClient and fetches its own data. Caches are intentionally not shared between teams.                                                                                                                                                                                                                                                                                                 |
+| Styling           | CSS Modules                                            | Class names are hashed per file at build time, so two teams defining `.card` can never conflict. No runtime cost.                                                                                                                                                                                                                                                                                                           |
+| Component library | Radix UI (headless) + TanStack Table                   | See §8.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Hosting           | S3 + CDN                                               | Each application is a folder of static files. Deploying = uploading files to that application's folder.                                                                                                                                                                                                                                                                                                                     |
 
 **Repository layout**
 
@@ -85,8 +85,18 @@ The URLs of the microfrontends are **not** written into the shell's code or buil
 ```json
 {
   "microfrontends": [
-    { "name": "userMgmt",  "entry": "https://cdn.example.com/user-mgmt/remoteEntry.js",  "route": "/users",  "navLabel": "Users" },
-    { "name": "orderMgmt", "entry": "https://cdn.example.com/order-mgmt/remoteEntry.js", "route": "/orders", "navLabel": "Orders" }
+    {
+      "name": "userMgmt",
+      "entry": "https://cdn.example.com/user-mgmt/remoteEntry.js",
+      "route": "/users",
+      "navLabel": "Users"
+    },
+    {
+      "name": "orderMgmt",
+      "entry": "https://cdn.example.com/order-mgmt/remoteEntry.js",
+      "route": "/orders",
+      "navLabel": "Orders"
+    }
   ]
 }
 ```
@@ -183,11 +193,11 @@ Two styling rules, enforced with lint:
 
 Three kinds of state, handled differently:
 
-| Kind | Examples | Where it lives |
-|---|---|---|
+| Kind                 | Examples                                       | Where it lives                                                                                                 |
+| -------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Internal to one team | table filters, form inputs, open/closed panels | A Zustand store inside that microfrontend. Other teams cannot access it. This covers roughly 90% of all state. |
-| Session | current user, roles | The shared `auth-session` singleton (§7). Written by the shell, read by everyone. |
-| Server data | users list, orders list | TanStack Query inside each microfrontend. Not client state at all — it is a cache of API responses. |
+| Session              | current user, roles                            | The shared `auth-session` singleton (§7). Written by the shell, read by everyone.                              |
+| Server data          | users list, orders list                        | TanStack Query inside each microfrontend. Not client state at all — it is a cache of API responses.            |
 
 Rule: the shared store contains the session and nothing else. If a team wants to put its feature's state into the shared store, that state belongs inside their microfrontend instead. Keeping the shared surface minimal is deliberate: every field two teams both depend on couples their releases to each other, which is the thing this architecture exists to avoid. The rule is enforced by code review on `libs/auth-session` (the folder is owned by the infra team via CODEOWNERS).
 
@@ -202,7 +212,7 @@ Preferred mechanisms, in order:
 ```ts
 // libs/contracts/events.ts
 export type AppEvents = {
-  'user:deactivated':  { userId: string; userName: string; by: string };
+  'user:deactivated': { userId: string; userName: string; by: string };
   'notifications:new': { message: string };
 };
 
@@ -245,18 +255,26 @@ Consumer 1 (shell — notification center in the header):
 
 ```tsx
 // apps/shell/src/notification-center/useNotifications.ts
-useEffect(() => on('user:deactivated', ({ userName, by }) =>
-  addNotification(`User ${userName} was deactivated by ${by}`)
-), []);
+useEffect(
+  () =>
+    on('user:deactivated', ({ userName, by }) =>
+      addNotification(`User ${userName} was deactivated by ${by}`),
+    ),
+  [],
+);
 ```
 
 Consumer 2 (Team B, Order Management — refreshes its own data):
 
 ```ts
 // apps/order-mgmt/src/orders-list/useOrderEvents.ts
-useEffect(() => on('user:deactivated', ({ userId }) =>
-  queryClient.invalidateQueries({ queryKey: ['orders', { userId }] })
-), []);
+useEffect(
+  () =>
+    on('user:deactivated', ({ userId }) =>
+      queryClient.invalidateQueries({ queryKey: ['orders', { userId }] }),
+    ),
+  [],
+);
 ```
 
 Properties of this setup:
@@ -357,16 +375,16 @@ All API endpoints are mocked with MSW; each microfrontend defines its own mock h
 
 Taken from documented production experience with microfrontends (public post-mortems, practitioner threads, conference talks). For each: what went wrong for others, and what in this design addresses it.
 
-| Reported problem | Our answer |
-|---|---|
-| Each microfrontend brought its own repo, pipeline, and deploy config; maintenance overhead grew with every team | One monorepo, one CI setup; pipelines don't multiply per team |
-| Teams drifted to different versions of React and shared libraries; debugging across versions | One lockfile in the monorepo; `singleton` + `strictVersion` at load (§13) |
-| The container app and the microfrontends disagreed about configuration and interfaces; frequent production bugs | `libs/contracts`: interface changes fail the build of every consumer at PR time (§10, §11) |
-| A microfrontend failing to load broke the whole page | Error boundary + fallback around every microfrontend (§12) |
-| Visual style drifted between teams | No per-team components: shared `libs/ui` on shared tokens (§8) |
-| Running the whole system locally was too heavy | Nx dev mode: only your microfrontend is compiled from source, the rest are prebuilt static files |
-| End-to-end testing across container + microfrontends is hard | Not solved — explicitly out of scope for the demo, required before production |
-| Microfrontends adopted for organizational problems they cannot fix | Stated adoption criterion: this architecture pays off with multiple teams and clear domain boundaries; below that, a monolith with enforced module boundaries is the better choice |
+| Reported problem                                                                                                | Our answer                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Each microfrontend brought its own repo, pipeline, and deploy config; maintenance overhead grew with every team | One monorepo, one CI setup; pipelines don't multiply per team                                                                                                                      |
+| Teams drifted to different versions of React and shared libraries; debugging across versions                    | One lockfile in the monorepo; `singleton` + `strictVersion` at load (§13)                                                                                                          |
+| The container app and the microfrontends disagreed about configuration and interfaces; frequent production bugs | `libs/contracts`: interface changes fail the build of every consumer at PR time (§10, §11)                                                                                         |
+| A microfrontend failing to load broke the whole page                                                            | Error boundary + fallback around every microfrontend (§12)                                                                                                                         |
+| Visual style drifted between teams                                                                              | No per-team components: shared `libs/ui` on shared tokens (§8)                                                                                                                     |
+| Running the whole system locally was too heavy                                                                  | Nx dev mode: only your microfrontend is compiled from source, the rest are prebuilt static files                                                                                   |
+| End-to-end testing across container + microfrontends is hard                                                    | Not solved — explicitly out of scope for the demo, required before production                                                                                                      |
+| Microfrontends adopted for organizational problems they cannot fix                                              | Stated adoption criterion: this architecture pays off with multiple teams and clear domain boundaries; below that, a monolith with enforced module boundaries is the better choice |
 
 ## 17. Alternatives considered
 

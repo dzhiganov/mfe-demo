@@ -22,7 +22,10 @@ module.exports = {
       '@advancedfrontend/contracts$': path.resolve(__dirname, '../../libs/contracts/src/index.ts'),
       '@advancedfrontend/ui/tokens.css$': path.resolve(__dirname, '../../libs/ui/src/tokens.css'),
       '@advancedfrontend/ui$': path.resolve(__dirname, '../../libs/ui/src/index.ts'),
-      '@advancedfrontend/auth-session$': path.resolve(__dirname, '../../libs/auth-session/src/index.ts'),
+      '@advancedfrontend/auth-session$': path.resolve(
+        __dirname,
+        '../../libs/auth-session/src/index.ts',
+      ),
     },
   },
   module: {
