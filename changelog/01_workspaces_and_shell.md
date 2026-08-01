@@ -9,7 +9,7 @@
 
 3.  Set up:
 
-- pnpm + Nx monorepo and got the
+- pnpm + Nx monorepo
 - Shell app — React 19 app on Rspack
 
 4. Along the way we fixed one small version-specific issue with the React Refresh plugin's exports, nothing that changed the plan.
