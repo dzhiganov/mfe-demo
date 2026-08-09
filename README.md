@@ -34,9 +34,7 @@ lint-enforced module boundaries.
 graph TD
   U["User"] --> S
 
-  subgraph shellbox ["Shell"]
-    S["page frame, routing, login"]
-  end
+  S["Shell"]
 
   S -.->|"loads on demand"| A
   S -.-> B
