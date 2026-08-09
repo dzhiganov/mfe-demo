@@ -32,7 +32,7 @@ lint-enforced module boundaries.
 
 ```mermaid
 graph TD
-  U["User in the browser"] --> S
+  U["User"] --> S
 
   subgraph shellbox ["Shell — owns the page"]
     S["Header, sidebar, routing, login screen"]
