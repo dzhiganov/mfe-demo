@@ -29,13 +29,25 @@ lint-enforced module boundaries.
 ## Architecture
 
 ```mermaid
-graph TB
+flowchart TB
     Shell["Shell (container)"]
-    Apps["Microfrontends<br/>Users · Orders · Audit Log"]
-    Libs["Shared libs<br/>contracts · ui · auth-session"]
 
-    Shell -- "loads at runtime" --> Apps
-    Apps --> Libs
+    subgraph MFE["Microfrontends"]
+        Users
+        Orders
+        Audit["Audit Log"]
+    end
+
+    subgraph Libs["Shared libs"]
+        contracts
+        ui
+        session["auth-session"]
+    end
+
+    Shell -- "loads at runtime" --> Users
+    Shell -- "loads at runtime" --> Orders
+    Shell -- "loads at runtime" --> Audit
+    MFE --> Libs
 ```
 
 The shell loads each microfrontend at runtime based on
