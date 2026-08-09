@@ -30,22 +30,12 @@ lint-enforced module boundaries.
 
 ```mermaid
 graph TB
-    subgraph Shell["Shell (container) — :4200"]
-        M["manifest.json<br/>(sidebar + remote entries)"]
-    end
-    U["Users<br/>Team A — :4201"]
-    O["Orders<br/>Team B — :4202"]
-    A["Audit Log<br/>Team C — :4203"]
-    subgraph Libs["libs/ (shared via path aliases)"]
-        C["contracts<br/>types + event bus"]
-        UI["ui<br/>tokens + components"]
-        S["auth-session<br/>MF singleton"]
-    end
+    Shell["Shell (container)"]
+    Apps["Microfrontends<br/>Users · Orders · Audit Log"]
+    Libs["Shared libs<br/>contracts · ui · auth-session"]
 
-    Shell -- "loads at runtime" --> U & O & A
-    U & O & A --> C & UI & S
-    U -. "user.deactivated event" .-> O
-    U -. "user.deactivated event" .-> A
+    Shell -- "loads at runtime" --> Apps
+    Apps --> Libs
 ```
 
 The shell loads each microfrontend at runtime based on
