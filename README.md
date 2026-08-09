@@ -38,10 +38,10 @@ flowchart TB
         Audit["Audit Log"]
     end
 
-    subgraph Libs["Shared libs"]
-        contracts
-        ui
-        session["auth-session"]
+    subgraph Libs["Shared libs (can import each other)"]
+        direction LR
+        contracts <--> ui <--> session["auth-session"]
+        contracts <--> session
     end
 
     Shell -- "loads at runtime" --> Users
