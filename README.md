@@ -34,24 +34,24 @@ lint-enforced module boundaries.
 graph TD
   U["User"] --> S
 
-  subgraph shellbox ["Shell — owns the page"]
-    S["Header, sidebar, routing, login screen"]
+  subgraph shellbox ["Shell"]
+    S["page frame, routing, login"]
   end
 
-  S -.->|"loaded when you open its route"| A
+  S -.->|"loads on demand"| A
   S -.-> B
   S -.-> C
 
-  subgraph teams ["Microfrontends — one team each"]
-    A["Users · port 4201"]
-    B["Orders · port 4202"]
-    C["Audit Log · port 4203"]
+  subgraph teams ["Microfrontends"]
+    A["Users"]
+    B["Orders"]
+    C["Audit Log"]
   end
 
   subgraph libs ["Shared libraries"]
-    L1["contracts · types and event bus"]
-    L2["ui · tokens, Button, Tooltip"]
-    L3["auth-session · who is logged in"]
+    L1["contracts"]
+    L2["ui"]
+    L3["auth-session"]
   end
 
   S --> libs
