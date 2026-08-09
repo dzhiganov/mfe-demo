@@ -31,26 +31,36 @@ lint-enforced module boundaries.
 ## Architecture
 
 ```mermaid
-flowchart TB
-    Shell["Shell (container)"]
+graph TD
+  U["User in the browser"] --> S
 
-    subgraph MFE["Microfrontends"]
-        Users
-        Orders
-        Audit["Audit Log"]
-    end
+  subgraph shellbox ["Shell — owns the page"]
+    S["Header, sidebar, routing, login screen"]
+  end
 
-    subgraph Libs["Shared libs (can import each other)"]
-        direction LR
-        contracts <--> ui <--> session["auth-session"]
-        contracts <--> session
-    end
+  S -.->|"loaded when you open its route"| A
+  S -.-> B
+  S -.-> C
 
-    Shell -- "loads at runtime" --> Users
-    Shell -- "loads at runtime" --> Orders
-    Shell -- "loads at runtime" --> Audit
-    MFE --> Libs
+  subgraph teams ["Microfrontends — one team each"]
+    A["Users · port 4201"]
+    B["Orders · port 4202"]
+    C["Audit Log · port 4203"]
+  end
+
+  subgraph libs ["Shared libraries"]
+    L1["contracts · types and event bus"]
+    L2["ui · tokens, Button, Tooltip"]
+    L3["auth-session · who is logged in"]
+  end
+
+  S --> libs
+  A --> libs
+  B --> libs
+  C --> libs
 ```
+
+The shell is the only thing loaded at first — everything else arrives later.
 
 The shell loads each microfrontend at runtime based on
 `apps/shell/public/manifest.json`; there is no build-time coupling between
