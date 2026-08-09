@@ -16,6 +16,8 @@ independently deployed **microfrontends**, composed at runtime with Module
 Federation 2.0. The demo covers cross-app events, failure isolation, and
 lint-enforced module boundaries.
 
+![Demo: login as admin, browse Users, deactivate a user, see the notification, Orders, and the Audit Log entry](docs/demo.gif)
+
 ## Documentation
 
 | Doc                                                                                           | Contents                                   |
